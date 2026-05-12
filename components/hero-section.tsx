@@ -39,12 +39,13 @@ export function HeroSection() {
             <div className="absolute inset-2 rounded-full photo-ring" />
             
             {/* Photo Container */}
-            <div className="absolute inset-3 rounded-full overflow-hidden glass-premium gradient-border">
+            <div className="absolute inset-3 rounded-full overflow-hidden shadow-2xl shadow-purple-500/20">
+              <div className="absolute inset-0 bg-gradient-to-br from-purple-500/20 via-transparent to-violet-500/20 z-10 mix-blend-overlay" />
               <Image
                 src="/profile.jpg"
                 alt="Noran Khaled - Flutter Developer"
                 fill
-                className="object-cover"
+                className="object-cover object-top scale-105"
                 priority
               />
             </div>
