@@ -51,15 +51,15 @@ export function Navigation() {
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
-            {/* Logo - Clean and Minimal */}
+            {/* Logo - Minimal and Clean */}
             <Link href="/" className="group flex items-center">
-              <motion.div
-                whileHover={{ scale: 1.02 }}
-                className="relative"
+              <motion.span
+                whileHover={{ opacity: 0.7 }}
+                transition={{ duration: 0.2 }}
+                className="text-sm font-normal tracking-tight text-foreground/80"
               >
-                <span className="text-base font-medium tracking-tight text-foreground/90">N</span>
-                <span className="text-base font-light text-purple-400">.</span>
-              </motion.div>
+                noran<span className="text-purple-400/70">.</span>
+              </motion.span>
             </Link>
 
             {/* Desktop Navigation */}
