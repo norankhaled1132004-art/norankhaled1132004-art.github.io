@@ -51,14 +51,14 @@ export function Navigation() {
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
-            {/* Logo */}
-            <Link href="/" className="group flex items-center gap-2">
+            {/* Logo - Clean and Minimal */}
+            <Link href="/" className="group flex items-center">
               <motion.div
-                whileHover={{ scale: 1.05 }}
+                whileHover={{ scale: 1.02 }}
                 className="relative"
               >
-                <span className="text-xl font-semibold tracking-tight text-gradient-premium">NK</span>
-                <span className="text-xl font-light text-purple-400">.</span>
+                <span className="text-base font-medium tracking-tight text-foreground/90">N</span>
+                <span className="text-base font-light text-purple-400">.</span>
               </motion.div>
             </Link>
 
