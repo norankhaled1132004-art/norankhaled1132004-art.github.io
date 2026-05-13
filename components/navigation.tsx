@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import Link from "next/link"
-import { Menu, X, Sparkles } from "lucide-react"
+import { Menu, X, ArrowUpRight } from "lucide-react"
 
 const navItems = [
   { href: "#about", label: "About" },
@@ -21,7 +21,6 @@ export function Navigation() {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50)
       
-      // Determine active section
       const sections = navItems.map(item => item.href.substring(1))
       for (const section of sections.reverse()) {
         const element = document.getElementById(section)
@@ -46,57 +45,69 @@ export function Navigation() {
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          isScrolled ? "glass-premium py-3" : "py-5"
+          isScrolled 
+            ? "py-4 bg-background/60 backdrop-blur-2xl border-b border-white/[0.04]" 
+            : "py-6"
         }`}
       >
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
           <div className="flex items-center justify-between">
-            {/* Logo - Minimal and Clean */}
+            {/* Logo */}
             <Link href="/" className="group flex items-center">
-              <motion.span
-                whileHover={{ opacity: 0.7 }}
+              <motion.div
+                whileHover={{ scale: 1.02 }}
                 transition={{ duration: 0.2 }}
-                className="text-sm font-normal tracking-tight text-foreground/80"
+                className="flex items-center gap-2"
               >
-                noran<span className="text-purple-400/70">.</span>
-              </motion.span>
+                <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-500 to-violet-600 flex items-center justify-center">
+                  <span className="text-white text-sm font-semibold">N</span>
+                </div>
+                <span className="text-sm font-medium tracking-tight text-foreground/80 hidden sm:block">
+                  noran<span className="text-purple-400">.</span>dev
+                </span>
+              </motion.div>
             </Link>
 
             {/* Desktop Navigation */}
-            <div className="hidden sm:flex items-center gap-1">
+            <div className="hidden md:flex items-center gap-1">
               {navItems.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`relative px-4 py-2 text-sm transition-all duration-300 rounded-full ${
+                  className={`relative px-5 py-2.5 text-sm transition-all duration-300 rounded-full ${
                     activeSection === item.href.substring(1)
                       ? "text-foreground"
-                      : "text-muted-foreground hover:text-foreground"
+                      : "text-foreground/50 hover:text-foreground/80"
                   }`}
                 >
                   {activeSection === item.href.substring(1) && (
                     <motion.div
                       layoutId="activeSection"
-                      className="absolute inset-0 bg-purple-500/10 border border-purple-500/20 rounded-full"
-                      transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                      className="absolute inset-0 bg-white/[0.05] border border-white/[0.08] rounded-full"
+                      transition={{ type: "spring", stiffness: 350, damping: 30 }}
                     />
                   )}
                   <span className="relative z-10">{item.label}</span>
                 </Link>
               ))}
+            </div>
+
+            {/* CTA Button */}
+            <div className="hidden md:flex items-center gap-4">
               <Link
                 href="#contact"
-                className="ml-4 flex items-center gap-2 px-6 py-2.5 btn-premium text-white text-sm font-medium rounded-full"
+                className="group relative flex items-center gap-2 px-6 py-2.5 text-sm font-medium rounded-full overflow-hidden bg-gradient-to-r from-purple-500 to-violet-500 text-white transition-all duration-300 hover:shadow-lg hover:shadow-purple-500/30"
               >
-                <Sparkles className="w-3.5 h-3.5" />
-                Hire Me
+                <span className="relative z-10">Let&apos;s Talk</span>
+                <ArrowUpRight className="relative z-10 w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" />
+                <div className="absolute inset-0 bg-gradient-to-r from-purple-600 to-violet-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </Link>
             </div>
 
             {/* Mobile Menu Button */}
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="sm:hidden p-2.5 rounded-xl glass-premium transition-all duration-300"
+              className="md:hidden p-2.5 rounded-xl bg-white/[0.03] border border-white/[0.06] transition-all duration-300"
               aria-label="Toggle menu"
             >
               <motion.div
@@ -110,48 +121,48 @@ export function Navigation() {
         </div>
       </motion.nav>
 
-      {/* Premium Mobile Menu */}
+      {/* Mobile Menu */}
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, backdropFilter: "blur(0px)" }}
-            animate={{ opacity: 1, backdropFilter: "blur(24px)" }}
-            exit={{ opacity: 0, backdropFilter: "blur(0px)" }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 bg-background/80 sm:hidden"
+            className="fixed inset-0 z-40 bg-background/95 backdrop-blur-xl md:hidden"
           >
-            <div className="flex flex-col items-center justify-center h-full gap-6 px-4">
+            <div className="flex flex-col items-center justify-center h-full gap-8 px-6">
               {navItems.map((item, index) => (
                 <motion.div
                   key={item.href}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 10 }}
-                  transition={{ delay: index * 0.08, duration: 0.3 }}
+                  exit={{ opacity: 0, y: 15 }}
+                  transition={{ delay: index * 0.1, duration: 0.4 }}
                 >
                   <Link
                     href={item.href}
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className="text-3xl font-light text-foreground hover:text-gradient-purple transition-all duration-300"
+                    className="text-4xl font-light text-foreground/80 hover:text-foreground transition-all duration-300"
                   >
                     {item.label}
                   </Link>
                 </motion.div>
               ))}
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 10 }}
-                transition={{ delay: 0.35, duration: 0.3 }}
-                className="mt-6"
+                exit={{ opacity: 0, y: 15 }}
+                transition={{ delay: 0.4, duration: 0.4 }}
+                className="mt-8"
               >
                 <Link
                   href="#contact"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="flex items-center gap-3 px-10 py-4 btn-premium text-white text-lg font-medium rounded-full"
+                  className="flex items-center gap-3 px-10 py-4 bg-gradient-to-r from-purple-500 to-violet-500 text-white text-lg font-medium rounded-full"
                 >
-                  <Sparkles className="w-5 h-5" />
-                  Hire Me
+                  Let&apos;s Talk
+                  <ArrowUpRight className="w-5 h-5" />
                 </Link>
               </motion.div>
             </div>
